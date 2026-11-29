@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse } from 'next/server';
+import { hasValidSession } from './lib/auth/session.mjs';
 
 export async function middleware(request) {
   let response = NextResponse.next({ request });
@@ -18,13 +19,8 @@ export async function middleware(request) {
     },
   });
 
-  let signedIn = false;
-  try {
-    const { data } = await supabase.auth.getClaims();
-    signedIn = Boolean(data?.claims?.sub);
-  } catch {
-    signedIn = false;
-  }
+  // Fail closed for signed-out, expired, incomplete, or exceptional auth responses.
+  const signedIn = await hasValidSession(() => supabase.auth.getClaims());
   const path = request.nextUrl.pathname;
 
   if (!signedIn && path !== '/login' && path !== '/auth/callback' && path !== '/access-pending' && path !== '/setup-required') {

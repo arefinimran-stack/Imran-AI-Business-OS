@@ -16,6 +16,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - name: Middleware authentication tests
+        run: npm test
       - name: Build application
         run: npm run build
         env:
