@@ -20,7 +20,7 @@
       el.placeholder = el.dataset[next + 'Placeholder'];
     });
     languageButton.textContent = next === 'en' ? 'বাংলা' : 'English';
-    languageButton.setAttribute('aria-label', next === 'en' ? 'Switch language to Bangla' : 'Switch language to English');
+    languageButton.setAttribute('aria-label', next === 'en' ? 'বাংলা — Switch language to Bangla' : 'English — Switch language to English');
     try { localStorage.setItem('advisor-language', next); } catch (_) {}
   }
 
