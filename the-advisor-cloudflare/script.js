@@ -26,7 +26,7 @@
 
   function setTheme(dark) {
     document.body.classList.toggle('dark', dark);
-    themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeButton.setAttribute('aria-label', dark ? '◐ Switch to light theme' : '◐ Switch to dark theme');
     themeButton.setAttribute('aria-pressed', String(dark));
     try { localStorage.setItem('advisor-theme', dark ? 'dark' : 'light'); } catch (_) {}
   }
@@ -63,7 +63,7 @@
   menuButton.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuButton.setAttribute('aria-label', open ? '× Close menu' : '☰ Open menu');
     menuButton.textContent = open ? '×' : '☰';
   });
   nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
