@@ -8,8 +8,24 @@ function openAuth(m){setMode(m);auth.showModal()}
 function slug(s){return s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90)||"article"}
 function paragraphs(target,body){target.replaceChildren();String(body||"").split(/\r?\n\s*\r?\n/).filter(Boolean).forEach(t=>{const p=document.createElement("p");p.textContent=t.trim();target.append(p)})}
 function readArticle(a){$("article-dialog-title").textContent=a.title;$("article-dialog-category").textContent=a.category||"Legal Awareness";$("article-dialog-date").textContent=a.published_at?new Date(a.published_at).toLocaleDateString():"";paragraphs($("article-dialog-body"),a.body);$("article-dialog").showModal()}
-function card(a){const el=document.createElement("article");el.className="lounge-card";const c=document.createElement("span");c.className="category";c.textContent=a.category;const h=document.createElement("h3");h.textContent=a.title;const p=document.createElement("p");p.textContent=a.excerpt||a.body.slice(0,180);const b=document.createElement("button");b.textContent="Read article ↗";b.onclick=()=>readArticle(a);el.append(c,h,p,b);return el}
-async function loadArticles(){const target=$("lounge-articles"),status=$("lounge-status");const {data,error}=await sb.from("advisor_lounge_posts").select("id,title,excerpt,body,category,language,status,published_at").eq("status","published").order("published_at",{ascending:false}).limit(12);target.replaceChildren();if(error){say(status,"Articles are temporarily unavailable.");return}if(!data?.length){say(status,"The first articles are being prepared.");return}say(status,data.length+" articles available");data.forEach(a=>target.append(card(a)))}
+function card(a,index=0){
+ const el=document.createElement("article");el.className="lounge-card"+(index===0?" is-featured":"");
+ const art=document.createElement("div");art.className="article-card-art";
+ const artLabel=document.createElement("small");artLabel.textContent="THE ADVISOR · INSIGHT SERIES";
+ const artMark=document.createElement("strong");const category=String(a.category||"").toLowerCase();
+ artMark.textContent=category.includes("property")?"⌂":category.includes("investment")?"◎":category.includes("litigation")?"⚖":category.includes("corporate")?"⌘":"§";
+ art.append(artLabel,artMark);
+ const c=document.createElement("span");c.className="category";c.textContent=a.category||"Legal Awareness";
+ const h=document.createElement("h3");h.textContent=a.title;
+ const p=document.createElement("p");p.textContent=a.excerpt||String(a.body||"").slice(0,180);
+ const meta=document.createElement("small");meta.className="article-card-meta";
+ const words=String(a.body||"").trim().split(/\\s+/).filter(Boolean).length;
+ const minutes=Math.max(1,Math.ceil(words/190));
+ meta.textContent=(a.published_at?new Date(a.published_at).toLocaleDateString():"THE ADVISOR")+" · "+minutes+" min read";
+ const b=document.createElement("button");b.textContent="Read the insight ↗";b.onclick=()=>readArticle(a);
+ el.append(art,c,h,p,meta,b);return el;
+}
+async function loadArticles(){const target=$("lounge-articles"),status=$("lounge-status");const {data,error}=await sb.from("advisor_lounge_posts").select("id,title,excerpt,body,category,language,status,published_at").eq("status","published").order("published_at",{ascending:false}).limit(12);target.replaceChildren();if(error){say(status,"Articles are temporarily unavailable.");return}if(!data?.length){say(status,"The first articles are being prepared.");return}say(status,data.length+" articles available");data.forEach((a,i)=>target.append(card(a,i)))}
 async function loadClientRequests(){const box=$("client-requests");if(!box||!user){if(box)box.textContent="Sign in to view your enquiries.";return}const {data,error}=await sb.from("adviser_consultation_requests").select("reference,service,status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20);box.replaceChildren();if(error){box.textContent="Unable to load your service requests.";return}if(!data?.length){box.textContent="No service requests have been submitted from this account yet.";return}data.forEach(r=>{const item=document.createElement("div");item.className="client-request-card";const title=document.createElement("strong");title.textContent=r.service;const ref=document.createElement("small");ref.textContent=r.reference+" · "+new Date(r.created_at).toLocaleDateString();const st=document.createElement("span");st.className="status-pill";st.textContent=r.status;item.append(title,ref,st);box.append(item)})}
 async function loadCrm(){
  if(!admin)return;
