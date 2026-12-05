@@ -19,7 +19,7 @@ function card(a,index=0){
  const h=document.createElement("h3");h.textContent=a.title;
  const p=document.createElement("p");p.textContent=a.excerpt||String(a.body||"").slice(0,180);
  const meta=document.createElement("small");meta.className="article-card-meta";
- const words=String(a.body||"").trim().split(/\\s+/).filter(Boolean).length;
+ const words=String(a.body||"").trim().split(/\s+/).filter(Boolean).length;
  const minutes=Math.max(1,Math.ceil(words/190));
  meta.textContent=(a.published_at?new Date(a.published_at).toLocaleDateString():"THE ADVISOR")+" · "+minutes+" min read";
  const b=document.createElement("button");b.textContent="Read the insight ↗";b.onclick=()=>readArticle(a);
