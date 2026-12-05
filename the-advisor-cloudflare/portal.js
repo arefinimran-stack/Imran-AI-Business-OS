@@ -11,12 +11,76 @@ function readArticle(a){$("article-dialog-title").textContent=a.title;$("article
 function card(a){const el=document.createElement("article");el.className="lounge-card";const c=document.createElement("span");c.className="category";c.textContent=a.category;const h=document.createElement("h3");h.textContent=a.title;const p=document.createElement("p");p.textContent=a.excerpt||a.body.slice(0,180);const b=document.createElement("button");b.textContent="Read article ↗";b.onclick=()=>readArticle(a);el.append(c,h,p,b);return el}
 async function loadArticles(){const target=$("lounge-articles"),status=$("lounge-status");const {data,error}=await sb.from("advisor_lounge_posts").select("id,title,excerpt,body,category,language,status,published_at").eq("status","published").order("published_at",{ascending:false}).limit(12);target.replaceChildren();if(error){say(status,"Articles are temporarily unavailable.");return}if(!data?.length){say(status,"The first articles are being prepared.");return}say(status,data.length+" articles available");data.forEach(a=>target.append(card(a)))}
 async function loadClientRequests(){const box=$("client-requests");if(!box||!user){if(box)box.textContent="Sign in to view your enquiries.";return}const {data,error}=await sb.from("adviser_consultation_requests").select("reference,service,status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20);box.replaceChildren();if(error){box.textContent="Unable to load your service requests.";return}if(!data?.length){box.textContent="No service requests have been submitted from this account yet.";return}data.forEach(r=>{const item=document.createElement("div");item.className="client-request-card";const title=document.createElement("strong");title.textContent=r.service;const ref=document.createElement("small");ref.textContent=r.reference+" · "+new Date(r.created_at).toLocaleDateString();const st=document.createElement("span");st.className="status-pill";st.textContent=r.status;item.append(title,ref,st);box.append(item)})}
-async function loadCrm(){if(!admin)return;const [rq,ct]=await Promise.all([sb.from("adviser_consultation_requests").select("id,reference,name,email,phone,service,status,created_at").order("created_at",{ascending:false}).limit(50),sb.from("contacts").select("id,full_name,email,phone,contact_type,created_at").order("created_at",{ascending:false}).limit(100)]);const requests=$("crm-requests"),contacts=$("crm-contacts"),stats=$("crm-stats");if(!requests||!contacts)return;requests.replaceChildren();contacts.replaceChildren();if(rq.error){requests.textContent="Unable to load service requests: "+rq.error.message}else{const rows=rq.data||[];stats.replaceChildren();[["Requests",rows.length],["New",rows.filter(x=>x.status==="new").length],["In review",rows.filter(x=>x.status==="reviewing").length]].forEach(([k,v])=>{const el=document.createElement("div");el.className="crm-stat";const n=document.createElement("strong");n.textContent=String(v);const l=document.createElement("span");l.textContent=k;el.append(n,l);stats.append(el)});rows.forEach(r=>{const el=document.createElement("div");el.className="crm-item";const top=document.createElement("div");top.className="crm-item-top";const who=document.createElement("strong");who.textContent=r.name+" · "+r.reference;const date=document.createElement("small");date.textContent=new Date(r.created_at).toLocaleString();top.append(who,date);const meta=document.createElement("small");meta.textContent=r.service+" · "+r.email+(r.phone?" · "+r.phone:"");const sel=document.createElement("select");["new","reviewing","contacted","closed","spam"].forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s[0].toUpperCase()+s.slice(1);sel.append(o)});sel.value=r.status;sel.onchange=async()=>{sel.disabled=true;const {error}=await sb.from("adviser_consultation_requests").update({status:sel.value}).eq("id",r.id);if(error){say($("article-message"),"Status update failed: "+error.message);sel.value=r.status}else r.status=sel.value;sel.disabled=false};el.append(top,meta,sel);requests.append(el)})}if(ct.error){contacts.textContent="Unable to load contacts: "+ct.error.message}else{(ct.data||[]).forEach(c=>{const el=document.createElement("div");el.className="crm-item";const title=document.createElement("strong");title.textContent=c.full_name;const detail=document.createElement("small");detail.textContent=[c.email,c.phone,c.contact_type].filter(Boolean).join(" · ");el.append(title,detail);contacts.append(el)});if(!ct.data?.length)contacts.textContent="No CRM contacts yet. New website enquiries will be added here."}}
+async function loadCrm(){
+ if(!admin)return;
+ const [rq,ct]=await Promise.all([
+  sb.from("adviser_consultation_requests").select("id,reference,name,email,phone,service,status,created_at").order("created_at",{ascending:false}).limit(50),
+  sb.from("contacts").select("id,full_name,email,phone,contact_type,created_at").order("created_at",{ascending:false}).limit(100)
+ ]);
+ const requests=$("crm-requests"),contacts=$("crm-contacts"),stats=$("crm-stats"),recent=$("admin-recent-requests");
+ if(!requests||!contacts)return;
+ requests.replaceChildren();contacts.replaceChildren();if(recent)recent.replaceChildren();
+ if(rq.error){
+  requests.textContent="Unable to load service requests: "+rq.error.message;
+  if(recent)recent.textContent="Your latest enquiries could not be loaded.";
+ }else{
+  const rows=rq.data||[];
+  if(stats){
+   stats.replaceChildren();
+   [["Recent enquiries",rows.length],["Awaiting review",rows.filter(x=>x.status==="new").length],["In progress",rows.filter(x=>x.status==="reviewing"||x.status==="contacted").length]].forEach(([k,v],i)=>{
+    const el=document.createElement("div");el.className="crm-stat";
+    const n=document.createElement("strong");n.textContent=String(v);
+    const l=document.createElement("span");l.textContent=k;
+    const icon=document.createElement("i");icon.className="crm-stat-icon";icon.textContent=["↗","✦","◷"][i];
+    el.append(icon,n,l);stats.append(el);
+   });
+  }
+  const makeRequest=(r)=>{
+   const el=document.createElement("article");el.className="crm-item";
+   const top=document.createElement("div");top.className="crm-item-top";
+   const who=document.createElement("strong");who.textContent=r.name+" · "+r.reference;
+   const date=document.createElement("small");date.textContent=new Date(r.created_at).toLocaleString();
+   top.append(who,date);
+   const meta=document.createElement("small");meta.textContent=r.service+" · "+r.email+(r.phone?" · "+r.phone:"");
+   const sel=document.createElement("select");sel.setAttribute("aria-label","Update status for "+r.name);
+   ["new","reviewing","contacted","closed","spam"].forEach(st=>{const o=document.createElement("option");o.value=st;o.textContent=st[0].toUpperCase()+st.slice(1);sel.append(o)});
+   sel.value=r.status;
+   sel.onchange=async()=>{const next=sel.value;sel.disabled=true;const {error}=await sb.from("adviser_consultation_requests").update({status:next}).eq("id",r.id);if(error){say($("article-message"),"Status update failed: "+error.message);sel.value=r.status}else{r.status=next;say($("article-message"),"Enquiry status updated.");await loadCrm()}sel.disabled=false};
+   el.append(top,meta,sel);return el;
+  };
+  if(!rows.length){
+   requests.textContent="No enquiries yet. New website requests will appear here.";
+   if(recent)recent.textContent="No new enquiries. Your next client request will appear here.";
+  }else{
+   rows.forEach(r=>requests.append(makeRequest(r)));
+   if(recent)rows.slice(0,4).forEach(r=>recent.append(makeRequest(r)));
+  }
+ }
+ if(ct.error){contacts.textContent="Unable to load contacts: "+ct.error.message}
+ else{
+  const people=ct.data||[];
+  people.forEach(c=>{
+   const el=document.createElement("article");el.className="crm-item contact-item";
+   const title=document.createElement("strong");title.textContent=c.full_name;
+   const detail=document.createElement("small");detail.textContent=[c.email,c.phone,c.contact_type].filter(Boolean).join(" · ");
+   el.append(title,detail);contacts.append(el);
+  });
+  if(!people.length)contacts.textContent="No CRM contacts yet. New website enquiries will be added here.";
+ }
+}
+function setAdminTab(tab){
+ document.querySelectorAll("[data-admin-panel]").forEach(panel=>{panel.hidden=panel.dataset.adminPanel!==tab});
+ document.querySelectorAll("[data-admin-tab]").forEach(button=>{
+  const active=button.dataset.adminTab===tab;
+  if(button.getAttribute("role")==="tab"){button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active))}
+ });
+}
 async function loadAdmin(){if(!admin)return;const {data,error}=await sb.from("advisor_lounge_posts").select("id,title,status").order("created_at",{ascending:false}).limit(30),box=$("admin-articles");box.replaceChildren();if(error){box.textContent="Unable to load editorial drafts.";return}(data||[]).forEach(a=>{const row=document.createElement("div");row.className="admin-row";const label=document.createElement("span");label.textContent=a.title+" · "+a.status;row.append(label);if(a.status==="draft"){const b=document.createElement("button");b.textContent="Publish";b.onclick=async()=>{b.disabled=true;const {error}=await sb.from("advisor_lounge_posts").update({status:"published",published_at:new Date().toISOString()}).eq("id",a.id);if(error){say($("article-message"),error.message)}else{say($("article-message"),"Article published.");await loadArticles();await loadAdmin();await loadCrm()}};row.append(b)}box.append(row)})}
-async function session(u){user=u||null;if(!user){admin=false;$("account-open").textContent="Sign in";$("lounge-admin").hidden=true;return}const {data}=await sb.from("organization_members").select("role,is_active").eq("organization_id",ORG).eq("user_id",user.id).eq("is_active",true).maybeSingle();admin=!!data&&["owner","admin","staff"].includes(data.role);$("admin-shortcut").hidden=!admin;$("account-open").textContent="My account";$("account-greeting").textContent="Signed in as "+user.email;$("account-details").textContent=admin?"Administrator access is active. You can draft and publish Legal Lounge articles.":"Your client account is active. A login does not itself create a lawyer-client relationship.";$("lounge-admin").hidden=!admin;if(admin){await loadAdmin();await loadCrm()}await loadClientRequests()}
+async function session(u){user=u||null;if(!user){admin=false;$("account-open").textContent="Sign in";$("lounge-admin").hidden=true;return}const {data}=await sb.from("organization_members").select("role,is_active").eq("organization_id",ORG).eq("user_id",user.id).eq("is_active",true).maybeSingle();admin=!!data&&["owner","admin","staff"].includes(data.role);$("admin-shortcut").hidden=!admin;$("account-open").textContent="My account";$("account-greeting").textContent="Signed in as "+user.email;$("account-details").textContent=admin?"Administrator access is active. You can draft and publish Legal Lounge articles.":"Your client account is active. A login does not itself create a lawyer-client relationship.";$("lounge-admin").hidden=!admin;if(admin){setAdminTab("overview");await loadAdmin();await loadCrm()}await loadClientRequests()}
 async function init(){if(!window.supabase?.createClient){say($("lounge-status"),"Account service unavailable. Refresh and try again.");return}sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});await loadArticles();const {data}=await sb.auth.getSession();await session(data.session?.user);sb.auth.onAuthStateChange((_e,s)=>setTimeout(()=>session(s?.user),0))}
 $("account-open").onclick=()=>user?account.showModal():openAuth("signin");$("auth-close").onclick=()=>auth.close();$("account-close").onclick=()=>account.close();$("article-close").onclick=()=>$("article-dialog").close();document.querySelectorAll("[data-auth-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.authMode));
-$("admin-shortcut").onclick=()=>{account.close();location.hash="#legal-lounge";setTimeout(()=>document.getElementById("lounge-admin")?.scrollIntoView({behavior:"smooth",block:"start"}),100)};
+$("admin-shortcut").onclick=()=>{account.close();location.hash="#legal-lounge";setAdminTab("overview");setTimeout(()=>document.getElementById("lounge-admin")?.scrollIntoView({behavior:"smooth",block:"start"}),100)};
+document.querySelectorAll("[data-admin-tab]").forEach(button=>button.addEventListener("click",()=>setAdminTab(button.dataset.adminTab)));
 $("signout-button").onclick=async()=>{const {error}=await sb.auth.signOut();if(error)say($("account-details"),error.message);else account.close()};
 form.onsubmit=async e=>{e.preventDefault();const d=new FormData(form),email=String(d.get("email")).trim().toLowerCase(),password=String(d.get("password"));$("auth-submit").disabled=true;say(msg,mode==="signup"?"Creating account…":"Signing in…");try{if(mode==="signup"){const full=String(d.get("full_name")).trim();if(full.length<2)throw Error("Enter your full name.");const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:full},emailRedirectTo:location.origin}});if(error)throw error;if(data.session){say(msg,"Account created. You are signed in.");form.reset();setTimeout(()=>auth.close(),700)}else say(msg,"Registration received. Check your email to confirm the account, then sign in.")}else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;say(msg,"Signed in.");form.reset();setTimeout(()=>auth.close(),500)}}catch(err){say(msg,err.message||"Unable to complete request.")}finally{$("auth-submit").disabled=false}};
 $("forgot-password").onclick=async()=>{const email=String(form.elements.email.value||"").trim().toLowerCase();if(!email){say(msg,"Enter your email address first.");return}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});say(msg,error?error.message:"If the address is registered, a password-reset email will be sent.")};
