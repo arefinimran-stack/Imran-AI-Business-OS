@@ -136,3 +136,16 @@ button,a{touch-action:manipulation}
   .contact-inner>p{color:#fff}
   .contact-inner>small{color:#f5ebd0}
 }
+
+/* Contrast corrections for readable text on matte surfaces */
+.topbar{color:#f5ebd0}
+.hero-foot{color:#62534a}
+.service p,.number{color:#f5ebd0}
+.feature-band p{color:#f5ebd0}
+.contact-inner>p,.contact-inner>small{color:#f5ebd0}
+footer{color:#f5ebd0}
+.disclaimer{color:#f5ebd0}
+.lounge-intro p{color:#f5ebd0}
+.lounge-card p,.lounge-note{color:#5f5149}
+.dark .hero-foot{color:#c9bdb5}
+.dark .lounge-card p,.dark .lounge-note{color:#d3c9c1}
