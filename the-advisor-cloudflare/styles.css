@@ -453,3 +453,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .hero-points span{font-size:8px;padding:7px 9px}
  .article-card-art{height:94px;margin:-21px -21px 16px}
 }
+
+/* Final contrast pass for secondary and fine-print text */
+.hero-foot{color:#62504a}
+.number{color:#68492f}
+.note,.lounge-status{color:#5f5049}
+.article-card-meta,.admin-updated{color:#69584f}
+.admin-quick small{color:#66564e}
+.contact-inner>small{color:#ead8c7}
+.feature-band p{color:#f8eadb}
+.disclaimer{color:#c8b8aa}
+.lounge-note{color:#65564f}
