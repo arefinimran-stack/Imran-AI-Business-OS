@@ -430,3 +430,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+.hero-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-points span{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #dfc9a8;border-radius:30px;background:#fff9f0;color:#765b4c;font-size:9px;font-weight:700;letter-spacing:.03em}
+.hero-points span:before{content:"✦";color:#b78b4c;font-size:9px}
+.lounge-card{overflow:hidden}
+.article-card-art{
+ height:112px;margin:-23px -23px 18px;padding:16px 18px;
+ display:flex;align-items:flex-start;justify-content:space-between;
+ background:radial-gradient(circle at 82% 25%,#f4d69b 0,transparent 17%),linear-gradient(115deg,#4b1327,#8c2b47 65%,#c27d70);
+ color:#fff4e5;
+}
+.article-card-art small{font-size:8px;letter-spacing:.16em;font-weight:700;color:#f6dfbd}
+.article-card-art strong{align-self:center;margin-right:12px;font:500 58px/1 var(--serif);color:#fff1d9;opacity:.92;text-shadow:0 8px 22px #2b0b18}
+.lounge-card.is-featured{border-color:#c7a15c;box-shadow:0 12px 28px #4b172012}
+.article-card-meta{display:block;margin:0 0 16px;color:#927f72;font-size:9px;letter-spacing:.07em}
+.dark .hero-points span{background:#231b21;border-color:#594148;color:#e8d8c8}
+.dark .article-card-art{background:radial-gradient(circle at 82% 25%,#8d6248 0,transparent 17%),linear-gradient(115deg,#27131f,#65243a 65%,#79464a)}
+.dark .article-card-meta{color:#cbbab0}
+@media(max-width:700px){
+ .hero-points{gap:6px;margin-top:18px}
+ .hero-points span{font-size:8px;padding:7px 9px}
+ .article-card-art{height:94px;margin:-21px -21px 16px}
+}
