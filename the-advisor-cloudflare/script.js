@@ -72,6 +72,8 @@
     menuButton.textContent = '☰';
   }));
   document.querySelectorAll('[data-service]').forEach((link) => link.addEventListener('click', () => {
+    const serviceSelect = document.querySelector('#service-request-form select[name="service"]');
+    if (serviceSelect) serviceSelect.value = link.dataset.service;
     try { sessionStorage.setItem('advisor-service', link.dataset.service); } catch (_) {}
   }));
   document.getElementById('save-contact')?.addEventListener('click', saveContact);
