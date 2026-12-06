@@ -464,3 +464,123 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .feature-band p{color:#f8eadb}
 .disclaimer{color:#c8b8aa}
 .lounge-note{color:#65564f}
+
+/* Investment & growth advisory — Direction B extension */
+.investment{position:relative;overflow:hidden;background:linear-gradient(135deg,#f5eadd 0%,#fffaf2 55%,#efe0d1 100%)}
+.investment .section-head{align-items:end}
+.investment-showcase{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:stretch;margin-top:34px}
+.investment-story{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(150deg,#4b1025,#210d19 80%);color:#f7ead7;border:1px solid #b38a54;border-radius:22px;box-shadow:0 24px 55px #35101d22;position:relative;overflow:hidden}
+.investment-story:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #d4b77b44;border-radius:50%;right:-150px;top:-160px;box-shadow:0 0 0 22px #d4b77b0c,0 0 0 48px #d4b77b08}
+.investment-overline{font-size:9px;letter-spacing:.2em;color:#d9b878;font-weight:700}
+.investment-story h3{font:500 clamp(29px,3vw,43px)/1.13 var(--serif);margin:23px 0 16px;position:relative;z-index:1}
+.investment-story h3 em{color:#e0c38e}
+.investment-story p{max-width:470px;color:#e7d8c8;font-size:14px;line-height:1.8;margin:0 0 25px;position:relative;z-index:1}
+.investment-story .button{position:relative;z-index:1}
+.investment-story>small{display:block;margin-top:18px;color:#c8b5a6;font-size:10px;line-height:1.7;max-width:390px}
+.investment-visual{background:radial-gradient(circle at 82% 8%,#6d3d3b 0,transparent 30%),linear-gradient(145deg,#17171b,#292027 72%,#3b2529);color:#f3e7d4;border:1px solid #bd9a62;border-radius:22px;padding:25px 26px 20px;box-shadow:0 24px 55px #35101d1a;min-width:0;position:relative;overflow:hidden}
+.investment-visual:before{content:"";position:absolute;inset:9px;border:1px solid #d7bb8655;border-radius:15px;pointer-events:none}
+.investment-visual-top,.investment-visual-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
+.investment-visual-top span,.investment-visual-foot{font-size:8px;letter-spacing:.17em;color:#d8c3a3}
+.investment-visual-top b{display:grid;place-items:center;width:34px;height:34px;border:1px solid #b68d59;border-radius:50%;font:600 12px var(--serif);color:#e3c88f}
+.growth-graphic{position:relative;margin:12px -8px 0;min-width:0}
+.growth-grid{position:absolute;inset:12px 10px 23px;background:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:25% 25%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent)}
+.growth-graphic svg{display:block;width:100%;height:auto;overflow:visible;position:relative}
+.investment-visual-foot{padding-top:10px;border-top:1px solid #d4b77b33;font-size:7px}
+.investment-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;position:relative;z-index:1}
+.investment-proof div{padding:12px 10px;border:1px solid #ffffff1b;border-radius:10px;background:#ffffff08}
+.investment-proof b,.investment-proof small{display:block}
+.investment-proof b{font:500 14px var(--serif);color:#f3dfb9}
+.investment-proof small{margin-top:5px;color:#c8b7a9;font-size:9px}
+.investment-services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.investment-services article{padding:23px 23px 24px;background:#fffaf3;border:1px solid #e7d7c3;border-radius:16px;box-shadow:0 10px 28px #4c1a1710}
+.investment-services article>span{font-size:8px;letter-spacing:.16em;color:#8d5c3c;font-weight:700}
+.investment-services h4{font:500 22px/1.2 var(--serif);color:#451526;margin:14px 0 9px}
+.investment-services p{font-size:12px;line-height:1.7;color:#6c5b50;margin:0}
+.investment-disclaimer{font-size:10px;line-height:1.7;color:#715f53;margin:18px 2px 0;max-width:1000px}
+.retainers{background:#fffaf4}
+.retainer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.retainer-card{position:relative;overflow:hidden;padding:clamp(24px,3.2vw,38px);border:1px solid #dfcfbb;border-radius:20px;background:linear-gradient(150deg,#fffdf8,#f4e9dc);box-shadow:0 18px 42px #4113220d}
+.retainer-annual{background:linear-gradient(145deg,#4a1125,#211018);color:#f7ead8;border-color:#b68b55;box-shadow:0 22px 50px #41132220}
+.retainer-card-top{display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:.18em;color:#8d6a47;font-weight:700}
+.retainer-annual .retainer-card-top{color:#ddc28f}
+.retainer-card-top b{font:500 22px var(--serif);opacity:.7}
+.retainer-icon{display:grid;place-items:center;width:44px;height:44px;margin-top:28px;border-radius:50%;border:1px solid #c6a66f;color:#9b6b40;font-size:23px}
+.retainer-annual .retainer-icon{color:#e2c48a;border-color:#d6b77d}
+.retainer-card h3{font:500 clamp(29px,3vw,38px) var(--serif);margin:17px 0 8px;color:#461527}
+.retainer-annual h3{color:#f8e9d3}
+.retainer-lead{font-size:13px;color:#735f52;line-height:1.7;min-height:42px}
+.retainer-annual .retainer-lead{color:#e4d2c1}
+.retainer-card ul{list-style:none;padding:0;margin:24px 0 27px;display:grid;gap:13px}
+.retainer-card li{font-size:12px;line-height:1.5;color:#51443d;display:flex;gap:10px}
+.retainer-card li:before{content:"✦";color:#a67b45;font-size:10px}
+.retainer-annual li{color:#f1e3d2}
+.retainer-annual li:before{color:#e0c38e}
+.retainer-card .button{min-height:48px}
+.retainer-terms{font-size:10px;line-height:1.7;color:#7b695d;margin:18px 0 0}
+.dark .investment{background:linear-gradient(135deg,#181519,#211a20 60%,#2b1c22)}
+.dark .investment-services article{background:#211b20;border-color:#48363b}
+.dark .investment-services h4{color:#f2dfc4}
+.dark .investment-services p,.dark .investment-disclaimer{color:#cbb8a8}
+.dark .retainers{background:#171518}
+.dark .retainer-card:not(.retainer-annual){background:linear-gradient(150deg,#282126,#201b1f);border-color:#58444a}
+.dark .retainer-card:not(.retainer-annual) h3{color:#f4e2cb}
+.dark .retainer-card:not(.retainer-annual) .retainer-lead,.dark .retainer-card:not(.retainer-annual) li,.dark .retainer-terms{color:#d4c3b5}
+/* Founder intelligence dashboard */
+.admin-tabs{overflow-x:auto;scrollbar-width:thin}
+.admin-tabs button{white-space:nowrap}
+.insight-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.insight-kpi{padding:17px 16px;border:1px solid #e6d9c8;border-radius:13px;background:linear-gradient(145deg,#fffdf9,#f7eee3);min-width:0}
+.insight-kpi small{display:block;color:#806b5e;font-size:9px;letter-spacing:.09em;text-transform:uppercase;line-height:1.5}
+.insight-kpi strong{display:block;color:#4c1529;font:500 clamp(23px,2.4vw,32px) var(--serif);margin-top:8px;overflow-wrap:anywhere}
+.insight-kpi em{display:block;color:#7b6b5e;font-style:normal;font-size:9px;margin-top:5px}
+.insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.insight-card{padding:20px;border:1px solid #e8ddcf;border-radius:15px;background:#fffdf9;min-width:0}
+.insight-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.insight-card-head .kicker{font-size:8px}
+.insight-card-head b{font-size:8px;color:#8a7667;letter-spacing:.08em}
+.insight-card h5{font:500 20px var(--serif);color:#4b1629;margin:12px 0 18px}
+.insight-bars{height:150px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:end;border-bottom:1px solid #e4d7c8;padding:0 2px}
+.insight-bar{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}
+.insight-bar b{font-size:9px;color:#6c5548}
+.insight-bar i{display:block;width:min(26px,70%);min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#cba66a,#7b1a38);transition:height .35s ease}
+.insight-bar small{font-size:8px;color:#88796e;white-space:nowrap}
+.insight-breakdown{display:grid;gap:11px}
+.insight-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center}
+.insight-line span{font-size:10px;color:#66574d;overflow-wrap:anywhere}
+.insight-line b{font-size:10px;color:#4b1629}
+.insight-track{grid-column:1/-1;height:5px;background:#f0e7dc;border-radius:10px;overflow:hidden}
+.insight-track i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#8b2440,#c5a15b)}
+.insight-empty{font-size:11px;color:#827368;line-height:1.6;padding:12px 0}
+.insight-footnote{font-size:9px;line-height:1.7;color:#77695e;margin:16px 2px}
+.dark .insight-kpi,.dark .insight-card{background:#211c20;border-color:#514047}
+.dark .insight-kpi strong,.dark .insight-card h5,.dark .insight-line b{color:#f2dfc4}
+.dark .insight-kpi small,.dark .insight-kpi em,.dark .insight-card-head b,.dark .insight-bar small,.dark .insight-line span,.dark .insight-empty,.dark .insight-footnote{color:#c8b8a9}
+.dark .insight-track{background:#40353a}
+.retainer-admin-form{margin-bottom:25px}
+@media(max-width:850px){
+ .investment-showcase{grid-template-columns:1fr}
+ .investment-services{grid-template-columns:1fr 1fr}
+ .insight-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .investment.section,.retainers.section{padding-left:20px;padding-right:20px}
+ .investment-showcase{gap:14px;margin-top:22px}
+ .investment-story{padding:25px 22px;border-radius:17px}
+ .investment-story h3{font-size:31px}
+ .investment-visual{padding:19px 16px 16px;border-radius:17px}
+ .investment-proof{gap:6px}
+ .investment-proof div{padding:10px 8px}
+ .investment-proof b{font-size:12px}
+ .investment-proof small{font-size:8px}
+ .investment-services{grid-template-columns:1fr;gap:10px}
+ .investment-services article{padding:20px}
+ .retainer-grid{grid-template-columns:1fr;gap:13px;margin-top:23px}
+ .retainer-card{padding:25px 22px}
+ .retainer-lead{min-height:0}
+ .insight-kpis{gap:8px}
+ .insight-kpi{padding:13px 11px}
+ .insight-grid{grid-template-columns:1fr;gap:10px}
+ .insight-card{padding:16px}
+ .admin-tabs{gap:5px}
+ .admin-tabs button{padding:9px 11px;font-size:10px}
+}
