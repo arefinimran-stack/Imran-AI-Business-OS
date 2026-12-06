@@ -93,14 +93,13 @@ async function loadInsights(){
  kpis.replaceChildren();say(kpis,"Loading verified activity…");
  const canFinance=["owner","admin","finance"].includes(role);
  const canManageRetainers=["owner","admin"].includes(role);
- const [rq,ct,op,rt,fin]=await Promise.all([
+ const [rq,ct,rt,fin]=await Promise.all([
   sb.from("adviser_consultation_requests").select("created_at,service,status,country").eq("organization_id",ORG).order("created_at",{ascending:true}).limit(2000),
   sb.from("contacts").select("id,contact_type").eq("organization_id",ORG).limit(2000),
-  sb.from("business_opportunities").select("stage").eq("organization_id",ORG).limit(2000),
   canManageRetainers?sb.from("legal_retainer_agreements").select("plan_type,status,fee_amount,currency,start_date,end_date").eq("organization_id",ORG).limit(1000):Promise.resolve({data:[],error:null}),
   canFinance?sb.from("finance_entries").select("amount,currency,entry_type,status").eq("organization_id",ORG).eq("entry_type","income").eq("status","confirmed").limit(2000):Promise.resolve({data:[],error:null})
  ]);
- const requests=rq.error?[]:(rq.data||[]),contacts=ct.error?[]:(ct.data||[]),opps=op.error?[]:(op.data||[]),retainers=rt.error?[]:(rt.data||[]),income=fin.error?[]:(fin.data||[]);
+ const requests=rq.error?[]:(rq.data||[]),contacts=ct.error?[]:(ct.data||[]),retainers=rt.error?[]:(rt.data||[]),income=fin.error?[]:(fin.data||[]);
  const investor=requests.filter(x=>/foreign investment|market entry|joint venture|investor|local partner/i.test(x.service||""));
  const retainerRequests=requests.filter(x=>/monthly legal representation|annual legal representation/i.test(x.service||""));
  const active=retainers.filter(x=>x.status==="active");
@@ -113,14 +112,14 @@ async function loadInsights(){
   ["Active retainers",active.length,"Recorded active agreements"]
  ];
  cards.forEach(([label,value,note])=>{const el=document.createElement("div");el.className="insight-kpi";const l=document.createElement("small");l.textContent=label;const v=document.createElement("strong");v.textContent=String(value);const n=document.createElement("em");n.textContent=note;el.append(l,v,n);kpis.append(el)});
- if(rq.error||ct.error||op.error){const warn=document.createElement("p");warn.className="insight-footnote";warn.textContent="Some data sources could not be read. Figures above include only sources that loaded successfully.";kpis.append(warn)}
+ if(rq.error||ct.error){const warn=document.createElement("p");warn.className="insight-footnote";warn.textContent="Some data sources could not be read. Figures above include only sources that loaded successfully.";kpis.append(warn)}
  const now=new Date(),months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),label:d.toLocaleDateString("en",{month:"short"}),value:0})}
  requests.forEach(r=>{const d=new Date(r.created_at),m=months.find(x=>x.key===d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"));if(m)m.value++});
  monthly.replaceChildren();const max=Math.max(1,...months.map(x=>x.value));months.forEach(m=>{const col=document.createElement("div");col.className="insight-bar";const count=document.createElement("b");count.textContent=String(m.value);const bar=document.createElement("i");bar.style.height=Math.max(3,m.value/max*88)+"%";const label=document.createElement("small");label.textContent=m.label;col.append(count,bar,label);monthly.append(col)});
  const serviceCounts={};requests.forEach(r=>{const key=r.service||"Other";serviceCounts[key]=(serviceCounts[key]||0)+1});
  renderBreakdown(services,Object.entries(serviceCounts).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([label,value])=>({label,value})),"No enquiries have been recorded yet.");
- const stages=["new","qualified","proposal","negotiation","won","lost"].map(stage=>({label:stage[0].toUpperCase()+stage.slice(1),value:opps.filter(x=>x.stage===stage).length}));
- renderBreakdown(pipeline,stages,"No investor or business opportunities have been entered in the CRM yet.");
+ const stages=["new","reviewing","contacted","closed"].map(stage=>({label:stage==="new"?"New enquiries":stage==="reviewing"?"Under review":stage==="contacted"?"Contacted":"Closed",value:investor.filter(x=>x.status===stage).length}));
+ renderBreakdown(pipeline,stages,"No investor or market-entry enquiries have been recorded yet.");
  const recurringItems=[];
  Object.entries(activeCurrencies).forEach(([currency,value])=>recurringItems.push({label:"Annualised run-rate · "+currency,value:Math.round(value).toLocaleString("en")}));
  Object.entries(confirmedIncome).forEach(([currency,value])=>recurringItems.push({label:"Confirmed income · "+currency,value:Math.round(value).toLocaleString("en")}));
