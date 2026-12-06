@@ -584,3 +584,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .admin-tabs{gap:5px}
  .admin-tabs button{padding:9px 11px;font-size:10px}
 }
+
+.overview-insight-kpis{margin:14px 0 22px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.overview-insight-kpis .insight-kpi{padding:13px 14px}
+.overview-insight-kpis .insight-kpi strong{font-size:25px}
+@media(max-width:600px){.overview-insight-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
