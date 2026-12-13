@@ -589,3 +589,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .overview-insight-kpis .insight-kpi{padding:13px 14px}
 .overview-insight-kpis .insight-kpi strong{font-size:25px}
 @media(max-width:600px){.overview-insight-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Practice-led intake and realistic engagement ticker */
+.practice-strip{overflow:hidden;background:#5a0016;color:#f5ebd0;border-top:1px solid #c5a15b66;border-bottom:1px solid #c5a15b66;padding:14px 0}
+.practice-strip-track{display:flex;align-items:center;justify-content:flex-start;gap:26px;width:max-content;white-space:nowrap;animation:practice-scroll 48s linear infinite;font-size:9px;font-weight:700;letter-spacing:.18em}
+.practice-strip-track i{font-style:normal;color:#d8b879;font-size:15px}
+.practice-strip:hover .practice-strip-track{animation-play-state:paused}
+@keyframes practice-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.practice-strip-track{animation:none;width:auto;justify-content:center;flex-wrap:wrap;white-space:normal;padding:0 16px}}
