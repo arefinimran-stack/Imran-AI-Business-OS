@@ -1,53 +1,53 @@
-# IMRAN AI BUSINESS OS
+# THE ADVISOR — Platform
 
-Personal AI Business Operating System for Imran Arefin's legal practice, founder operations and six-division venture ecosystem.
+THE ADVISOR is the sole active product in this repository. It supports the professional legal practice and client-service work led by Imran Arefin, Advocate, Supreme Court of Bangladesh.
 
-## Current build
+## Active delivery target
 
-The application is a Next.js 15 / React 19 founder workspace using Supabase Auth and a Supabase Postgres database with organisation-scoped Row Level Security.
+The current website candidate is the static site in `the-advisor-cloudflare/`.
 
-Current workspace modules include:
-- Founder dashboard and six-division operating model.
-- Tasks, legal matters, contacts, projects, ventures, finance and documents.
-- Business Development pipeline and Opportunity Radar.
-- Content Studio with division-specific formats, genres and editorial metadata.
-- Research desk with source register, claim register, research briefs and brief-to-claim links.
-- Opportunity Radar linked to registered research sources and Business Development conversion.
-- Agent and tool connection registry foundation (seven specialist agent definitions and seven tool records).
+- Hosting candidate: Cloudflare Pages
+- Repository: `arefinimran-stack/Imran-AI-Business-OS` (repository rename deferred until connected deployments are verified)
+- Site root: `the-advisor-cloudflare/`
+- Preview work: `the-advisor-direction-b-test` and the follow-on `the-advisor-restart` branch
+- Existing AppDeploy personal website remains untouched until the replacement is accepted.
+- The Vercel project is currently a preview/integration reference, not confirmed public production.
 
-## Agent and tool architecture
+The root Next.js application and older founder-workspace modules are legacy code. They are not part of the active static-site build and must not be treated as THE ADVISOR's required product architecture.
 
-IMRAN AI is designed as a governed control plane for specialist agents and connected tools. The database registry and access policies are in place, but the server-side agent execution service, tool dispatcher, model-provider integration and agent run UI are not yet deployed. See [Agent and Tool Orchestration Architecture](docs/ai-agent-and-tool-orchestration.md).
+## Product scope
 
-A connector available in ChatGPT is not automatically available to the deployed application. Application integrations require their own server-side credentials, routes, permissions and tests. Never put secrets in browser code, public environment variables, Git or database metadata.
+Build only what is needed to operate THE ADVISOR:
 
-## Research and content standards
+1. Clear public identity and professional profile.
+2. Accurate service information and enquiry pathways.
+3. Consultation and client-intake workflow.
+4. Private, access-controlled enquiry and client operations.
+5. Legal information and professional resources reviewed by the Advocate.
+6. Basic operational and financial visibility only where it supports real work.
 
-- [Opportunity Radar](docs/opportunity-radar.md)
-- [Content Operations](docs/content-operations.md)
-- [Brand Visual System](docs/brand-visual-system.md)
-- [Market Intelligence and Content Genres](docs/market-intelligence-and-content-genres.md)
-- [Research-to-Production Brief Standard](docs/research-to-production-brief-standard.md)
-- [Research Register and Evidence Workflow](docs/research-register-and-evidence-workflow.md)
+Future ventures are retained as long-term ambitions, not active delivery projects.
 
-## Security and operational principles
+## Delivery rules
 
-- Mobile-first, modular and cost-conscious.
-- Organisation-scoped RLS is the data access boundary; never rely on hidden UI controls alone.
-- Do not enter confidential client material until the relevant access, retention, encryption, backup and audit controls have been reviewed and tested.
-- Legal research is not legal advice; primary sources and advocate review are required.
-- Research outputs must distinguish verified facts, interpretation and hypotheses.
-- No public publishing, prospect outreach, legal filing, spending or destructive action without explicit authorised human approval.
-- No fabricated connections, metrics, completed actions or agent capabilities.
+- Prefer existing, working infrastructure over new services.
+- No parallel dashboards, command centres, agent ecosystems or speculative features.
+- No paid service, subscription, domain change or production deployment without explicit approval.
+- Do not collect confidential case documents through public forms or unapproved channels.
+- Do not store real client or matter data until authentication, authorisation, retention, backup and access controls have been tested.
+- Public legal content, client communications and legal documents require Advocate review.
+- Distinguish verified implementation from proposed work; never report a preview as production.
+- Preserve legacy code and data until dependencies are mapped and a safe archive exists.
 
-## Local development
+## Current release gates
 
-- Node.js 22+
-- `npm install`
-- `npm run dev`
-- `npm run build`
-- `npm start` (production server on port 8080)
+1. Confirm the final public brand, service descriptions and contact details.
+2. Test all public routes, language switching, mobile layout and enquiry links.
+3. Verify the Supabase policies and privileged functions used by the private portal.
+4. Test owner/admin access and ensure anonymous users cannot access private records.
+5. Confirm privacy notice, conflict-check workflow and secure document-transfer process.
+6. Approve the production host, domain and DNS change only after preview acceptance.
 
-## Deployment
+## Development
 
-The current production project is deployed on Vercel and connected to the GitHub repository. Confirm deployment state in Vercel after each commit; a successful deployment does not replace authenticated browser testing.
+For the current static site, use the Cloudflare Pages settings documented in `the-advisor-cloudflare/README.md`. Do not deploy the repository root as a replacement for the static site without a separate technical review.
