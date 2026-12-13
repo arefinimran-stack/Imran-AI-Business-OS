@@ -58,7 +58,9 @@ Deno.serve(async (req: Request) => {
     const bearerToken = bearer.startsWith("Bearer ") ? bearer.slice(7) : "";
     const publishableKey = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") || "";
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
-    const isPublicApiKey = bearerToken !== "" && (bearerToken === publishableKey || bearerToken === anonKey);
+    const requestApiKey = req.headers.get("apikey") || "";
+    const isPublicApiKey = bearerToken !== "" &&
+      (bearerToken === requestApiKey || bearerToken === publishableKey || bearerToken === anonKey);
     let userId: string | null = null;
 
     // supabase-js sends the publishable/anon API key as Authorization for
