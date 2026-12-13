@@ -597,3 +597,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .practice-strip:hover .practice-strip-track{animation-play-state:paused}
 @keyframes practice-scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.practice-strip-track{animation:none;width:auto;justify-content:center;flex-wrap:wrap;white-space:normal;padding:0 16px}}
+
+/* Name-first professional credentials */
+.credentials{display:block;line-height:1.65}
+.credentials b{display:block;font:600 14px var(--serif);letter-spacing:.08em}
+.credentials i{display:none}
+.credentials{font-size:8px;letter-spacing:.15em}
+.portrait-caption small,.signature small{line-height:1.8;letter-spacing:.12em}
+/* Full-width practice banner: visible, factual, and consultation-led */
+.real-practice-banner{margin:0;padding:20px clamp(20px,8vw,120px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(100deg,#5a0016 0%,#7f011f 58%,#8b3b35 100%);color:#faf6f0;border-top:1px solid #c5a15b;border-bottom:1px solid #c5a15b}
+.practice-banner-copy{display:grid;gap:5px}
+.practice-banner-kicker{font-size:8px;font-weight:700;letter-spacing:.2em;color:#e7d6c1}
+.practice-banner-copy strong{font:500 clamp(19px,2.4vw,28px)/1.2 var(--serif);color:#fff8ed}
+.practice-banner-copy small{font-size:10px;letter-spacing:.06em;color:#f4e5d2c9}
+.practice-banner-link{flex:none;padding:13px 17px;border:1px solid #e7d6c1a8;color:#fff4e3;font-size:9px;font-weight:700;letter-spacing:.12em}
+.practice-banner-link:hover{background:#fff4e3;color:#5a0016}
+@media(max-width:700px){.real-practice-banner{padding:18px 22px;display:grid;gap:13px}.practice-banner-link{width:max-content}.practice-banner-copy small{line-height:1.6}}
