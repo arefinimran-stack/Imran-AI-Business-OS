@@ -1,0 +1,56 @@
+name: FreeLLMAPI smoke test
+
+on:
+  pull_request:
+    paths:
+      - "infra/freellmapi/**"
+      - ".github/workflows/freellmapi-smoke.yml"
+  push:
+    branches:
+      - "feat/freellmapi-gateway"
+    paths:
+      - "infra/freellmapi/**"
+      - ".github/workflows/freellmapi-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  gateway-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create ephemeral test environment
+        working-directory: infra/freellmapi
+        run: |
+          printf 'ENCRYPTION_KEY=%s\nPORT=3001\nHOST_BIND=127.0.0.1\n' "$(openssl rand -hex 32)" > .env
+          chmod 600 .env
+
+      - name: Validate Compose configuration
+        working-directory: infra/freellmapi
+        run: docker compose config --quiet
+
+      - name: Start gateway
+        working-directory: infra/freellmapi
+        run: docker compose up -d
+
+      - name: Check gateway health
+        working-directory: infra/freellmapi
+        run: |
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:3001/api/ping; then
+              echo
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+
+      - name: Stop gateway
+        if: always()
+        working-directory: infra/freellmapi
+        run: docker compose down
