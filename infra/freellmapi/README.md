@@ -13,7 +13,7 @@ This folder runs FreeLLMAPI as a separate, local OpenAI-compatible gateway. It d
 From this directory, create a local `.env` file with a fresh encryption key:
 
 ```bash
-node -e "require('node:fs').writeFileSync('.env', 'ENCRYPTION_KEY=' + require('node:crypto').randomBytes(32).toString('hex') + '\\nPORT=3001\\nHOST_BIND=127.0.0.1\\n', { mode: 0o600 })"
+node -e "require('node:fs').writeFileSync('.env', 'ENCRYPTION_KEY=' + require('node:crypto').randomBytes(32).toString('hex') + '\nPORT=3001\nHOST_BIND=127.0.0.1\n', { mode: 0o600 })"
 ```
 
 Then start the gateway:
