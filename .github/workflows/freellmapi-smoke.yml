@@ -33,6 +33,12 @@ jobs:
         working-directory: infra/freellmapi
         run: docker compose config --quiet
 
+      - name: Validate optional Cloudflare Tunnel overlay
+        working-directory: infra/freellmapi
+        env:
+          CLOUDFLARE_TUNNEL_TOKEN: ci-placeholder-token
+        run: docker compose -f docker-compose.yml -f docker-compose.tunnel.yml config --quiet
+
       - name: Start gateway
         working-directory: infra/freellmapi
         run: docker compose up -d
