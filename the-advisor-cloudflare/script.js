@@ -41,7 +41,7 @@
       'TITLE:Advocate, Supreme Court of Bangladesh',
       'TEL;TYPE=CELL:+8801711103403',
       'EMAIL:arefin.imran@gmail.com',
-      'URL:https://the-advisor-nyi.pages.dev/',
+      'URL:https://the-advisor-web.vercel.app/',
       'NOTE:DRMC Batch 2005',
       'END:VCARD'
     ].join('\r\n');
